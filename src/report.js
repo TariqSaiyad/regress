@@ -3,7 +3,7 @@ const fs = require('fs');
 const path = require('path');
 const sharp = require('sharp');
 
-async function generatePdfReport(configFileName, compareDomain = null) {
+async function generatePdfReport(configFileName, compareWebsite = null) {
   const outputDir = `./output_${configFileName}`;
   const reportPath = path.join(outputDir, 'report.json');
 
@@ -17,7 +17,11 @@ async function generatePdfReport(configFileName, compareDomain = null) {
   const browser = await puppeteer.launch({ headless: "new" });
   const page = await browser.newPage();
 
-  const htmlContent = await generateHtmlForPdf(reportData, outputDir, compareDomain);
+  const htmlContent = await generateHtmlForPdf(
+    reportData,
+    outputDir,
+    compareWebsite
+  );
 
   await page.setContent(htmlContent, { waitUntil: 'networkidle0' });
   await page.pdf({
@@ -31,7 +35,7 @@ async function generatePdfReport(configFileName, compareDomain = null) {
   console.log(`PDF report generated: ${path.join(outputDir, 'report.pdf')}`);
 }
 
-async function generateHtmlForPdf(reportData, outputDir, compareDomain) {
+async function generateHtmlForPdf(reportData, outputDir, compareWebsite) {
   let html = `
     <!DOCTYPE html>
     <html lang="en">
@@ -65,9 +69,9 @@ async function generateHtmlForPdf(reportData, outputDir, compareDomain) {
   for (let item of reportData) {
 
     let newUrl = item.url;
-    if (compareDomain) {
+    if (compareWebsite) {
       const parsedUrl = new URL(item.url);
-      newUrl = `${parsedUrl.protocol}//${compareDomain}${parsedUrl.pathname}${parsedUrl.search}${parsedUrl.hash}`;
+      newUrl = `${compareWebsite}${parsedUrl.pathname}${parsedUrl.search}${parsedUrl.hash}`;
     }
 
     const originalBase64 = await imageToBase64(path.join(outputDir, item.originalImagePath), 300); // Resize

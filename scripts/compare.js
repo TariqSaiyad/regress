@@ -19,7 +19,7 @@ const {
   viewportWidth = 2560,
   viewportHeight = 1440,
   mobile = false,
-  compareDomain,
+  compareWebsite,
   username,
   password,
   removeSelectors = [] // Add removeSelectors from config
@@ -29,4 +29,4 @@ const {
 const configFileName = path.parse(configFilePath).name;
 
 // Call the compareAndReport function with the extracted parameters
-compareAndReport(configFileName, viewportWidth, viewportHeight, mobile, compareDomain, username, password, removeSelectors);
+compareAndReport(configFileName, viewportWidth, viewportHeight, mobile, compareWebsite, username, password, removeSelectors);

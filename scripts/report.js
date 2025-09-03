@@ -19,7 +19,7 @@ const {
   viewportWidth = 2560,
   viewportHeight = 1440,
   mobile = false,
-  compareDomain,
+  compareWebsite,
   username,
   password,
   removeSelectors = [] // Add removeSelectors from config
@@ -28,4 +28,4 @@ const {
 // Extract config file name without extension
 const configFileName = path.parse(configFilePath).name;
 
-generatePdfReport(configFileName, compareDomain);
+generatePdfReport(configFileName, compareWebsite);

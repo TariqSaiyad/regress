@@ -77,7 +77,7 @@ example.conf
     ".alert",
     ".alert-bubbles"
   ],
-  "compareDomain": "uat.example.com",
+  "compareWebsite": "uat.example.com",
   "username": "myuser",
   "password": "mypassword"
 }
@@ -91,9 +91,9 @@ example.conf
  * **maxDepth** - How deep in the site AI to crawl and capture.
  * **ignorePatterns** - An array of Regular Expressions to test against a URL, these URL'swill be ignored.
  * **removeSelectors** - An array of CSS selectors of elements to remove from the comparison site before taking a screenshot and comparing.
- * **compareDomain** - If the domain we want to compare is on a different host (ie Test or dev) we can run the coparison against this. This allows us to test before we deploy.
- * **username** - If the comparison domain is different from the one we want to compare it to and it has HTTP basic authentication, then this is the username.
- * **password** - If the comparison domain is different from the one we want to compare it to and it has HTTP basic authentication, then this is the password.
+ * **compareWebsite** - If the website we want to compare is on a different host (ie Test or dev) we can run the coparison against this. This allows us to test before we deploy.
+ * **username** - If the comparison website is different from the one we want to compare it to and it has HTTP basic authentication, then this is the username.
+ * **password** - If the comparison website is different from the one we want to compare it to and it has HTTP basic authentication, then this is the password.
 
 
 ### Phase 1: Initial Capture

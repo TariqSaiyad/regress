@@ -5,8 +5,16 @@ const path = require('path');
 const { createFilenameFromUrl, compareImages, createDiffImage } = require('./utils'); 
 
 
-async function compareAndReport(configFileName, viewportWidth, viewportHeight, mobile = false, newDomain = null, authUser = null, authPassword = null, removeSelectors = []) {
-
+async function compareAndReport(
+  configFileName,
+  viewportWidth,
+  viewportHeight,
+  mobile = false,
+  newWebsite = null,
+  authUser = null,
+  authPassword = null,
+  removeSelectors = []
+) {
   const outputDir = `./output_${configFileName}`;
 
   const originalDir = path.join(outputDir, 'original');
@@ -40,13 +48,13 @@ async function compareAndReport(configFileName, viewportWidth, viewportHeight, m
     const newImagePath = path.join(compareDir, originalFilename);
     const diffImagePath = path.join(differenceDir, `diff_${originalFilename}`)
 
-    try {
-      let newUrl = url;
-      if (newDomain) {
-        const parsedUrl = new URL(url);
-        newUrl = `${parsedUrl.protocol}//${newDomain}${parsedUrl.pathname}${parsedUrl.search}${parsedUrl.hash}`;
-      }
+    let newUrl = url;
+    if (newWebsite) {
+      const parsedUrl = new URL(url);
+      newUrl = `${newWebsite}${parsedUrl.pathname}${parsedUrl.search}${parsedUrl.hash}`;
+    }
 
+    try {
       if (authUser && authPassword) {
         await page.authenticate({ username: authUser, password: authPassword });
       }
